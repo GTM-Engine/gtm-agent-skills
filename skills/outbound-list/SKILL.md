@@ -11,10 +11,10 @@ A good list is defined as much by who is left out as by who is on it. Emailing a
 ## What you need
 
 - **The target:** industry, company size, location, and the roles to reach. If the person has no written profile, ask for three of their best customers and draft one from what those have in common. Confirm it before searching.
-- **The exclusion sources:** current customers, open deals, and the opt-out list. Ask for all three. If one is unavailable, say plainly that the list has not been checked against it. **Without the opt-out list, no row is ready to use:** label those rows "Passed the checks so far".
+- **The exclusion sources:** current customers, open deals, and the opt-out list. Ask for all three. If one is unavailable, say plainly that the list has not been checked against it. **Without the opt-out list, nothing is ready to use:** in the output, rename "Ready to use" to "Passed the checks so far", in the summary and in the table heading.
 - **A source of companies:** a data provider, a directory, an event list, or web research.
 
-**Only checking an existing list?** Skip steps 1, 4 and 7. If there is no target profile, skip step 6 as well and write "fit not checked". The exclusion steps always apply.
+**Only checking an existing list?** Skip steps 1 and 4, and do not add people in step 7. If there is no target profile, skip step 6 as well and write "fit not checked". The exclusion steps always apply, including the opt-out check by email address.
 
 Spreadsheet columns that work for every list: `company`, `domain`, `status`, `reason`, `source`, `source_date`.
 
@@ -36,7 +36,7 @@ Spreadsheet columns that work for every list: `company`, `domain`, `status`, `re
 4. **Find candidates.** Record where each came from and when. Estimate the count first, and narrow the target if it is far larger than the team can work.
 5. **Remove exclusions in two passes.** First, exact domain matches. Second, near matches: same or partly the same name with a different domain ("Tern Robotics" and "Tern Holdings"), a country domain such as `example.co.uk`, a known parent or subsidiary, or an email domain that differs from the website. Put near matches in a review list. Do not decide them silently.
 6. **Check fit.** Open the website of each remaining company, or of a random sample of 20 if the list is long. Report how many of the sample fit. If fewer than 80% fit, fix the target rules and start again from step 4.
-7. **Add people last.** Choose the roles that own the problem, usually one to three people per company. Check each person against the opt-out list by email address. Do not guess email addresses from a pattern and present them as verified.
+7. **Add people last.** Choose the roles that own the problem, usually one to three people per company. Check every person, including those already on the list, against the opt-out list by email address. Do not guess email addresses from a pattern and present them as verified.
 8. **Report the numbers**, then hand over the list.
 
 ### Doing the match in a spreadsheet

@@ -23,51 +23,61 @@ Useful spreadsheet columns: `company`, `domain`, `annual_value`, `renewal_date`,
 
    | Signal | Healthy | Worrying |
    | --- | --- | --- |
-   | Use | Steady or rising against their own past | Falling by a third or more in 90 days, or key users stopped |
+   | Use | Steady or rising against their own past | Falling by a third or more in 90 days, or key users stopped. If a season or holiday may explain it, keep the rating and say so |
    | Contact | A two-way conversation in the last 45 days | Only our messages, no replies |
-   | People | An active sponsor and at least one other contact | The sponsor left, or we know only one person |
-   | Results | They have named a result they got | Nobody can say what they got from it |
-   | Friction | Problems are solved and they agree | An old open problem, an overdue invoice, talk of alternatives |
+   | People | An active sponsor and at least one other contact | We know only one person, or the sponsor left and the replacement has not yet shown support |
+   | Results | They have named a result they got | We asked, and they could not name one. If nobody asked, it is unknown |
+   | Friction | No open problem, overdue invoice or talk of alternatives | A problem open for more than 30 days, an overdue invoice, talk of alternatives. A problem they mentioned without a ticket is worrying until someone confirms it is solved |
 
    These limits are starting points. Replace them with your own once you have looked back at what past churned customers did.
 
-3. **Rate each signal** good, worrying or unknown. **Unknown is not good.** An account with no data is a finding in itself.
-4. **Rate the account:**
+3. **Rate each signal** good, worrying or unknown. **Unknown is not good.** If a figure has no date, write "undated". An account with no data is a finding in itself.
+4. **Rate the account.** Use the first rating that fits:
    - **At risk:** the customer said they may leave, or the sponsor left with no replacement, or three or more signals are worrying.
-   - **Watch:** one or two signals are worrying, or two or more are unknown.
-   - **Healthy:** at least four signals are good and none is worrying.
+   - **No data:** three or more signals are unknown.
+   - **Watch:** one or two signals are worrying, or two are unknown.
+   - **Healthy:** everything else.
+5. **Decide what needs action now,** in this order:
+   1. customers who said they may leave
+   2. accounts whose renewal date has passed, whatever the rating: find out whether they renewed, and correct the record
+   3. accounts that are not healthy and renew within 90 days, soonest first
+   4. every other at-risk account, highest annual value first
 
-   If an account fits more than one rating, use the worst.
-5. **Order by urgency,** not by score: first at-risk accounts by renewal date, then by annual value. A medium risk that renews in 30 days comes before a high risk that renews in 11 months, unless the customer has said they are leaving.
-6. **Choose one next action per account** that needs one: who does what by when. "Check in" is not an action. "Ask Priya whether the March export problem still blocks the finance team" is.
-7. **Look across accounts.** If several share a cause, such as the same missing feature, say so once at the top.
+   All other actions go under "Also".
+6. **Choose one next action per account** that needs one: who does what by when. If the owner is not known, write "owner not assigned". "Check in" is not an action. "Ask Priya whether the March export problem still blocks the finance team" is.
+7. **Look across accounts.** If two or more share a cause, such as the same missing feature, say so once at the top.
 
 ## Output
 
 ```markdown
 # Customer health review, <date>
 
-**Summary:** <n> customers reviewed. <n> at risk (<total annual value>), <n> watch, <n> healthy.
+**Summary:** <n> customers reviewed. <n> at risk (<total annual value>), <n> no data, <n> watch, <n> healthy. Left out: <churned accounts>
 **Shared causes:** <only if real>
 **Missing data:** <sources that were not available>
 
 ## Act now
 ### <Customer> - renews <date>, <annual value>
-- Rating: At risk
+- Rating: <at risk / no data / watch / healthy>
 - Evidence: <signal> - <fact> (<source, date>)
 - Against this: <evidence that points the other way>
 - Next action: <who, what, by when>
+
+## Also
+- <Customer>: <next action, who, by when>
 
 ## All accounts
 | Customer | Renewal | Value | Use | Contact | People | Results | Friction | Rating |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ```
 
+In each signal cell, write the rating and the fact behind it, such as "worrying (150 to 90)".
+
 ## Rules
 
 - Show the evidence next to every rating. If there is none, the rating is a guess, and must say so.
 - Look for evidence against your own rating before you finish.
-- Compare a customer's use with their own past, not with bigger customers. Allow for seasons and holidays.
+- Compare a customer's use with their own past, not with bigger customers. Allow for seasons and holidays, and compare with the same period last year if you can.
 - One angry ticket is not churn, and one friendly call is not health.
 - Do not state a churn probability in percent unless it comes from a model tested on past data.
 - Keep internal ratings out of anything the customer may see.

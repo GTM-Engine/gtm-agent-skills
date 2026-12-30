@@ -54,7 +54,7 @@ No CRM? Use one sheet per type: `contacts`, `deals`, `activities`, `tasks`. The 
 
 Leave out the time if the transcript has none.
 
-## Call note
+## Call note (N)
 <3 to 6 sentences: why we met, what they need, concerns, decisions>
 
 ## Tasks
@@ -72,7 +72,7 @@ Without an email address or a full name, list the person but do not create a rec
 ## Not updated
 - <what was unclear, conflicting or not discussed>
 
-Approve all (updates, call note, tasks and new people), or tell me which numbers to apply.
+Approve all (updates, call note, tasks and new people), or tell me which to apply, such as "1, 3 and N".
 ```
 
 ## Rules
