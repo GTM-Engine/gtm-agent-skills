@@ -1,0 +1,103 @@
+# GTM agent skills
+
+Skills for AI assistants, and plain guides for people, covering everyday sales and customer work: preparing for calls, building lists, reviewing cold email, updating the CRM and checking customer health.
+
+Every skill works with any CRM, or with a spreadsheet. No account with any vendor is needed.
+
+> **Who maintains this:** [GTM Engine](https://www.gtmengine.ai), a company that sells sales software. The maintainer is Robert Moseley. Each skill ends with an optional section for users of the GTM Engine MCP server. You can ignore or delete that section, and the rest works the same. The guides are vendor-neutral and link to primary sources.
+
+## Skills
+
+| Skill | Use it to | What it changes |
+| --- | --- | --- |
+| [account-brief](skills/account-brief/SKILL.md) | Prepare a one-page brief before a call | Nothing. It only reads |
+| [outbound-list](skills/outbound-list/SKILL.md) | Build a prospect list without customers, open deals or opt-outs | Saves a list only if you approve |
+| [cold-campaign-review](skills/cold-campaign-review/SKILL.md) | Draft a cold email sequence, or review one | Creates or edits drafts. Never sends to prospects |
+| [post-call-crm-update](skills/post-call-crm-update/SKILL.md) | Turn a transcript or notes into CRM updates | Writes only what you approve |
+| [customer-health-review](skills/customer-health-review/SKILL.md) | Find the customers that need attention, with evidence | Nothing, unless you ask it to save a note |
+
+## Guides
+
+| Guide | Covers |
+| --- | --- |
+| [Cold email sending setup](guides/cold-email-sending-setup.md) | SPF, DKIM, DMARC, one-click unsubscribe, and the Google, Yahoo and Microsoft sender rules |
+| [CRM data hygiene for AI agents](guides/crm-data-hygiene-for-ai-agents.md) | Record keys, retries, field rules, approvals, and rules to copy into your agent |
+
+## Use a skill
+
+A skill is a folder with a `SKILL.md` file in the open [Agent Skills format](https://agentskills.io/specification). Download this repository, then copy the folders you want.
+
+**Claude Code** ([documentation](https://code.claude.com/docs/en/skills)), from the root of this repository:
+
+```bash
+mkdir -p ~/.claude/skills && cp -R skills/account-brief ~/.claude/skills/
+```
+
+**Codex** ([documentation](https://developers.openai.com/codex/skills)), from the root of this repository:
+
+```bash
+mkdir -p ~/.agents/skills && cp -R skills/account-brief ~/.agents/skills/
+```
+
+**Claude on the web or desktop:** compress one skill folder as a ZIP file and upload it. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+**Any other assistant:** paste the contents of `SKILL.md` into the chat or into the assistant's instructions.
+
+Then ask in your own words:
+
+> I have a call with example.com at 3pm. Prepare a brief. Here is our CRM export.
+
+> Here are my notes from today's call. What should change in the CRM?
+
+> Review this email sequence before we send it.
+
+The assistant can only use what you give it. Attach a file, paste text, or connect your CRM.
+
+## Optional: connect the GTM Engine MCP server
+
+If you use GTM Engine, the skills can read and update your workspace directly. The server is hosted, and you sign in with OAuth. There is no API key.
+
+```text
+https://api.gtmengine.ai/v1/mcp
+```
+
+**Claude Code:**
+
+```bash
+claude mcp add --transport http gtm-engine https://api.gtmengine.ai/v1/mcp
+```
+
+Then run `/mcp` inside Claude Code, select **gtm-engine**, and choose **Authenticate**.
+
+**Codex:**
+
+```bash
+codex mcp add gtm-engine --url https://api.gtmengine.ai/v1/mcp
+```
+
+```bash
+codex mcp login gtm-engine
+```
+
+**Claude, ChatGPT, Cursor, VS Code and others:** see the [installation guide](https://docs.gtmengine.ai/docs/mcp/install).
+
+Good to know:
+
+- The assistant acts as you, with your role and permissions in GTM Engine. You may not see every tool named in a skill.
+- Some tools change real data, can sync to a connected CRM, or use paid credits. The skills say which. Keep your assistant's approval prompts on.
+- Details: [overview](https://docs.gtmengine.ai/docs/mcp), [tool reference](https://docs.gtmengine.ai/docs/mcp/tools), [permissions and security](https://docs.gtmengine.ai/docs/mcp/permissions).
+
+## Before you rely on this
+
+- Assistants make mistakes. Check names, numbers and dates before you act on them.
+- Customer data goes to the assistant you use. Make sure that your company allows it.
+- Nothing here is legal advice.
+- Limits in the skills, such as "no contact in 45 days", are starting points unless a source is linked.
+
+## Contributing
+
+Corrections are the most useful contribution, above all where a guide is out of date. The maintainer rechecks the cold email guide against its sources every three months, and the date at the top shows the last check. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
