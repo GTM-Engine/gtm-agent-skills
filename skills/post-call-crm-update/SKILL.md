@@ -95,7 +95,7 @@ Skip this section if you use another CRM.
 | Find the call | `gtm_list_activities` with `account_id` and `has_transcript: true` | No |
 | Summary, topics, objections | `gtm_get_activity` | No |
 | Exact quotes | `gtm_get_activity_transcript` | No |
-| Find records | `gtm_list_accounts`, `gtm_search_contacts`, `gtm_list_opportunities` | No |
+| Find records | `gtm_list_accounts` with `domain`, `gtm_search_contacts` with an `email` filter, `gtm_list_opportunities` with `account_id` | No |
 | Valid stages and custom fields | `gtm_list_stages`, `gtm_list_fields` | No |
 | Update a deal | `gtm_update_opportunity` | Yes |
 | Update or add a person | `gtm_update_contact`, `gtm_upsert_contact` (matched by email) | Yes |

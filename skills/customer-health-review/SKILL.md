@@ -93,12 +93,15 @@ Skip this section if you use another CRM.
 | Value and renewal date | `gtm_get_account` (`arr`, `renewal_date`) | No |
 | Recent contact | `gtm_list_activities` with `account_id` and `after` | No |
 | What was said | `gtm_get_activity`, `gtm_get_activity_transcript` | No |
-| Main contacts | `gtm_search_contacts` | No |
+| Main contacts | `gtm_search_contacts`, filter `email` `ilike` `%@<company domain>` | No |
 | Renewal and upsell deals | `gtm_list_opportunities` with `account_id` | No |
 | Usage or other custom fields | `gtm_list_fields` to find the keys | No |
 | GTM Engine's own health score | `gtm_test_account_health` with `account_id` | Runs a score if there is none. A free workspace includes one |
 | Save an agreed note or field | `gtm_create_activity`, `gtm_update_account` | Yes |
 
+- `gtm_search_contacts` has no account filter. Search by email domain, then check that `account_ids` contains the account. People with another email domain will not show up, so add call participants too.
+- One account record can be very long. Ask for a few at a time with `limit`.
+- If `arr` and `renewal_date` are missing from the record, look for a renewal deal and use its amount and close date. Say that you did.
 - `gtm_test_account_health` returns a score from 1 to 100 with reasons. Use it as one more source. If it disagrees with your rating, show both and explain the difference.
 - Product usage and support tickets appear only if the team sends them to GTM Engine. If they are missing, rate those signals unknown.
 - `gtm_create_activity` attaches to contacts or opportunities, not directly to an account.

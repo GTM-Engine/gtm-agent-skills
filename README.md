@@ -1,6 +1,6 @@
-# GTM agent skills
+# GTM agent skills for Claude Code, Codex and other AI assistants
 
-Skills for AI assistants, and plain guides for people, covering everyday sales and customer work: preparing for calls, building lists, reviewing cold email, updating the CRM and checking customer health.
+Sales and customer success skills for AI assistants, and plain guides for people. They cover everyday go-to-market (GTM) work: preparing for calls, building prospect lists, reviewing cold email, updating the CRM and checking customer health.
 
 Every skill works with any CRM, or with a spreadsheet. No account with any vendor is needed.
 
@@ -25,7 +25,15 @@ Every skill works with any CRM, or with a spreadsheet. No account with any vendo
 
 ## Use a skill
 
-A skill is a folder with a `SKILL.md` file in the open [Agent Skills format](https://agentskills.io/specification). Download this repository, then copy the folders you want.
+A skill is a folder with a `SKILL.md` file in the open [Agent Skills format](https://agentskills.io/specification).
+
+**Quickest way**, with the open source [skills installer](https://github.com/vercel-labs/skills). It asks which skills and which assistant you want, and collects anonymous usage data:
+
+```bash
+npx skills add GTM-Engine/gtm-agent-skills
+```
+
+Or download this repository and copy the folders you want.
 
 **Claude Code** ([documentation](https://code.claude.com/docs/en/skills)), from the root of this repository:
 

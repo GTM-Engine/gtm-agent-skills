@@ -90,12 +90,15 @@ Skip this section if you use another CRM. All of these tools only read data.
 | --- | --- |
 | Find the account by domain | `gtm_list_accounts` with `domain`, or `gtm_search_accounts` for a name |
 | Read the account | `gtm_get_account` |
-| Find the people | `gtm_search_contacts` |
+| Find the people | `gtm_search_contacts`, filter `email` `ilike` `%@<company domain>` |
 | Open and past deals | `gtm_list_opportunities` with `account_id` |
 | Turn stage IDs into names | `gtm_list_stages` |
 | History, newest first | `gtm_list_activities` with `account_id`; add `has_transcript: true` for recorded calls |
 | Call summary and objections | `gtm_get_activity` |
 | Exact words from a call | `gtm_get_activity_transcript`; keep reading while `next_offset` is not null |
 | Files on the record | `gtm_list_files`, then `gtm_get_file` |
+
+- `gtm_search_contacts` has no account filter. Search by email domain, then check that `account_ids` contains the account. People with another email domain will not show up, so add call participants too.
+- One account record can be very long. Ask for a few at a time with `limit`.
 
 Read the call summary first and open the transcript only when the wording matters. Calls the signed-in user may not view are left out of results filtered by account, so an empty list does not prove that no call took place.
