@@ -29,9 +29,11 @@ Both are in the [guides folder](guides).
 
 Each skill is one folder of plain text instructions in the open [Agent Skills format](https://agentskills.io/specification).
 
-- **Claude plugin:** includes all five skills and the GTM Engine connector. The skills work without the connector, so leave it signed out if you don't use GTM Engine.
-- **Claude without the plugin:** each skill also works on its own. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) or the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
+- **As a Claude plugin:** adds all five skills and the GTM Engine connector together. The skills work without the connector, so leave it signed out if you don't use GTM Engine.
+- **One skill in Claude on the web or desktop:** compress the skill's folder as a ZIP file and upload it. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+- **Claude Code:** copy the skill's folder into your skills folder. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
 - **Codex:** see the [Codex skills guide](https://developers.openai.com/codex/skills).
+- **Several assistants at once:** the open source [skills tool](https://github.com/vercel-labs/skills) can add these skills if you give it this repository's name, GTM-Engine/gtm-agent-skills. It collects anonymous usage data.
 - **Any other assistant:** open the skill's folder and paste its text into the chat or into the assistant's instructions.
 
 Then ask in your own words:
@@ -46,13 +48,13 @@ The assistant can only use what you give it. Attach a file, paste text, or conne
 
 ## Optional: connect the GTM Engine MCP server
 
-If you use GTM Engine, the skills can read and update your workspace directly. The server is hosted at [api.gtmengine.ai/v1/mcp](https://api.gtmengine.ai/v1/mcp), and you sign in through your browser. The Claude plugin already includes it. For Claude Code, Codex, ChatGPT, Cursor, VS Code and others, see the [connector guide](https://docs.gtmengine.ai/docs/mcp).
+If you use GTM Engine, the skills can read and update your workspace directly. The server is hosted at [api.gtmengine.ai/v1/mcp](https://api.gtmengine.ai/v1/mcp), and you sign in through your browser. The Claude plugin already includes it. For Claude Code, Codex, ChatGPT, Cursor, VS Code and others, follow the [setup guide](https://docs.gtmengine.ai/docs/mcp/install).
 
 Good to know:
 
 - The assistant acts as you, with your role and permissions in GTM Engine. You may not see every tool named in a skill.
 - Some tools change real data, can sync to a connected CRM, or use paid credits. The skills say which. Keep your assistant's approval prompts on.
-- Details: [tool reference](https://docs.gtmengine.ai/docs/mcp/tools), [permissions and security](https://docs.gtmengine.ai/docs/mcp/permissions).
+- Details: [overview](https://docs.gtmengine.ai/docs/mcp), [tool reference](https://docs.gtmengine.ai/docs/mcp/tools), [permissions and security](https://docs.gtmengine.ai/docs/mcp/permissions).
 
 ## What the connector can do in your name
 
@@ -67,18 +69,13 @@ The five skills never contact prospects or publish anything. One of them can sen
 
 Keep your assistant's approval prompts on, and read each action before you approve it. The [tool reference](https://docs.gtmengine.ai/docs/mcp/tools) lists every tool.
 
-## How opt-outs are handled
+## Opt-outs
 
-People you contact through a GTM Engine campaign can stop the messages, and unsubscribed contacts are skipped:
+Unsubscribed contacts are skipped. When a person unsubscribes from one GTM Engine campaign, or replies asking you to stop, GTM Engine stops every campaign to that person in your workspace. It checks for opt-outs when you enroll contacts and before it sends each message.
 
-- **One unsubscribe covers every campaign.** When someone unsubscribes, GTM Engine stops every campaign they are in across your workspace, not only the one they answered. It also covers other contacts with the same email address.
-- **Checked twice.** GTM Engine checks for opt-outs when a contact is enrolled and again right before each message is sent.
-- **Unsubscribe link:** it is on by default for new campaigns, including cold outreach. You can turn it off, but keep it on for anyone who did not ask to hear from you. Campaigns created before this default keep their own setting, so check them.
-- **Replies:** a reply that asks you to stop, by email or LinkedIn, counts as an opt-out. By default, any other reply stops only that campaign for that person. An out-of-office reply pauses it until they are back.
-- **Requests from elsewhere:** if someone asks you to stop by phone or in person, record it in your CRM, remove them from active campaigns and leave them out of your lists. The outbound-list skill checks new lists against your opt-outs.
-- **What this does not cover:** one-off emails and emails sent by a workflow's Send Email step do not check opt-outs, so check those people yourself. If you send through Instantly, stop anyone already added to a campaign there in Instantly too.
+New campaigns have an unsubscribe link unless you turn it off. Keep it on for cold email, and check older campaigns, which may not have one.
 
-You are responsible for honoring every opt-out.
+This covers campaigns sent by GTM Engine. Workflow emails and single emails do not check opt-outs, and a campaign sent through another tool must also be stopped in that tool. You are responsible for every opt-out, including requests made by phone or in person.
 
 ## Business contact data
 
@@ -102,9 +99,9 @@ The skills are text instructions. They contain no code and collect nothing.
 - Nothing here is legal advice.
 - Limits in the skills, such as "no contact in 45 days", are starting points unless a source is linked.
 
-## Get help
+## Support
 
-For the connector or your GTM Engine account, email [support@gtmengine.ai](mailto:support@gtmengine.ai). For a mistake in a skill or guide, open an issue in this repository. If tools are missing after you sign in, ask your GTM Engine admin to check your role, then start a new chat.
+Email [support@gtmengine.ai](mailto:support@gtmengine.ai) about the connector or your GTM Engine account.
 
 ## Contributing
 
