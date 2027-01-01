@@ -23,20 +23,11 @@ Both are in the [guides folder](guides).
 | Guide | Covers |
 | --- | --- |
 | Cold email sending setup | SPF, DKIM, DMARC, one-click unsubscribe, and the Google, Yahoo and Microsoft sender rules |
-| CRM data hygiene for AI agents | Record keys, retries, field rules, approvals, and rules to copy into your agent |
+| CRM data hygiene for AI agents | Record keys, retries, field rules, approvals, and example rules for AI agents |
 
-## Use a skill
+## What to ask
 
-Each skill is one folder of plain text instructions in the open [Agent Skills format](https://agentskills.io/specification).
-
-- **As a Claude plugin:** adds all five skills and the GTM Engine connector together. The skills work without the connector, so leave it signed out if you don't use GTM Engine.
-- **One skill in Claude on the web or desktop:** compress the skill's folder as a ZIP file and upload it. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
-- **Claude Code:** copy the skill's folder into your skills folder. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
-- **Codex:** see the [Codex skills guide](https://developers.openai.com/codex/skills).
-- **Several assistants at once:** the open source [skills tool](https://github.com/vercel-labs/skills) can add these skills if you give it this repository's name, GTM-Engine/gtm-agent-skills. It collects anonymous usage data.
-- **Any other assistant:** open the skill's folder and paste its text into the chat or into the assistant's instructions.
-
-Then ask in your own words:
+Each skill is plain text instructions in the open [Agent Skills format](https://agentskills.io/specification). Ask in your own words:
 
 > I have a call with Acme at 3pm. Prepare a brief. Here is our CRM spreadsheet.
 
@@ -44,11 +35,11 @@ Then ask in your own words:
 
 > Review this email sequence before we send it.
 
-The assistant can only use what you give it. Attach a file, paste text, or connect your CRM.
+The assistant can only use what you give it, such as a file, your notes or a connected CRM.
 
-## Optional: connect the GTM Engine MCP server
+## The GTM Engine connector
 
-If you use GTM Engine, the skills can read and update your workspace directly. The server is hosted at [api.gtmengine.ai/v1/mcp](https://api.gtmengine.ai/v1/mcp), and you sign in through your browser. The Claude plugin already includes it. For Claude Code, Codex, ChatGPT, Cursor, VS Code and others, follow the [setup guide](https://docs.gtmengine.ai/docs/mcp/install).
+The connector is optional. If you use GTM Engine, it lets the skills read and update your workspace, and you sign in through your browser. Without it, the skills work the same way with your own files and notes.
 
 Good to know:
 

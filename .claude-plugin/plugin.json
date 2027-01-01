@@ -1,7 +1,7 @@
 {
   "name": "gtm-engine",
   "displayName": "GTM Engine",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Prepare for calls, build prospect lists, review cold email, update your CRM from call notes and check customer health. Works with any CRM or a spreadsheet, and connects to GTM Engine if you use it.",
   "author": { "name": "GTM Engine", "url": "https://www.gtmengine.ai" },
   "homepage": "https://github.com/GTM-Engine/gtm-agent-skills",
