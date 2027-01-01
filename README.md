@@ -10,58 +10,35 @@ Every skill works with any CRM, or with a spreadsheet. No account with any vendo
 
 | Skill | Use it to | What it changes |
 | --- | --- | --- |
-| [account-brief](skills/account-brief/SKILL.md) | Prepare a one-page brief before a call | Nothing. It only reads |
-| [outbound-list](skills/outbound-list/SKILL.md) | Build a prospect list without customers, open deals or opt-outs | Saves a list only if you approve |
-| [cold-campaign-review](skills/cold-campaign-review/SKILL.md) | Draft a cold email sequence, or review one | Creates or edits drafts. Never sends to prospects |
-| [post-call-crm-update](skills/post-call-crm-update/SKILL.md) | Turn a transcript or notes into CRM updates | Writes only what you approve |
-| [customer-health-review](skills/customer-health-review/SKILL.md) | Find the customers that need attention, with evidence | Nothing, unless you ask it to save a note |
+| [account-brief](skills/account-brief) | Prepare a one-page brief before a call | Nothing. It only reads |
+| [outbound-list](skills/outbound-list) | Build a prospect list without customers, open deals or opt-outs | Saves a list only if you approve |
+| [cold-campaign-review](skills/cold-campaign-review) | Draft a cold email sequence, or review one | Creates or edits drafts. Never sends to prospects |
+| [post-call-crm-update](skills/post-call-crm-update) | Turn a transcript or notes into CRM updates | Writes only what you approve |
+| [customer-health-review](skills/customer-health-review) | Find the customers that need attention, with evidence | Nothing, unless you ask it to save a note |
 
 ## Guides
 
+Both are in the [guides folder](guides).
+
 | Guide | Covers |
 | --- | --- |
-| [Cold email sending setup](guides/cold-email-sending-setup.md) | SPF, DKIM, DMARC, one-click unsubscribe, and the Google, Yahoo and Microsoft sender rules |
-| [CRM data hygiene for AI agents](guides/crm-data-hygiene-for-ai-agents.md) | Record keys, retries, field rules, approvals, and rules to copy into your agent |
+| Cold email sending setup | SPF, DKIM, DMARC, one-click unsubscribe, and the Google, Yahoo and Microsoft sender rules |
+| CRM data hygiene for AI agents | Record keys, retries, field rules, approvals, and rules to copy into your agent |
 
 ## Use a skill
 
-A skill is a folder with a `SKILL.md` file in the open [Agent Skills format](https://agentskills.io/specification).
+Each skill is one folder of plain text instructions in the open [Agent Skills format](https://agentskills.io/specification).
 
-**Quickest way**, with the open source [skills installer](https://github.com/vercel-labs/skills). It asks which skills and which assistant you want, and collects anonymous usage data:
-
-```bash
-npx skills add GTM-Engine/gtm-agent-skills
-```
-
-Or download this repository and copy the folders you want.
-
-**As a Claude plugin**, which adds all five skills and the GTM Engine connector together. In Claude Code, from the folder that holds your copy of this repository:
-
-```bash
-claude --plugin-dir ./gtm-agent-skills
-```
-
-The connector is part of the plugin, but the skills work without it. Leave it signed out if you don't use GTM Engine.
-
-**Claude Code** ([documentation](https://code.claude.com/docs/en/skills)), from the root of this repository:
-
-```bash
-mkdir -p ~/.claude/skills && cp -R skills/account-brief ~/.claude/skills/
-```
-
-**Codex** ([documentation](https://developers.openai.com/codex/skills)), from the root of this repository:
-
-```bash
-mkdir -p ~/.agents/skills && cp -R skills/account-brief ~/.agents/skills/
-```
-
-**Claude on the web or desktop:** compress one skill folder as a ZIP file and upload it. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
-
-**Any other assistant:** paste the contents of `SKILL.md` into the chat or into the assistant's instructions.
+- **As a Claude plugin:** adds all five skills and the GTM Engine connector together. The skills work without the connector, so leave it signed out if you don't use GTM Engine.
+- **One skill in Claude on the web or desktop:** compress the skill's folder as a ZIP file and upload it. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+- **Claude Code:** copy the skill's folder into your skills folder. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
+- **Codex:** see the [Codex skills guide](https://developers.openai.com/codex/skills).
+- **Several assistants at once:** the open source [skills tool](https://github.com/vercel-labs/skills) can add these skills if you give it this repository's name, GTM-Engine/gtm-agent-skills. It collects anonymous usage data.
+- **Any other assistant:** open the skill's folder and paste its text into the chat or into the assistant's instructions.
 
 Then ask in your own words:
 
-> I have a call with example.com at 3pm. Prepare a brief. Here is our CRM export.
+> I have a call with Acme at 3pm. Prepare a brief. Here is our CRM spreadsheet.
 
 > Here are my notes from today's call. What should change in the CRM?
 
@@ -71,31 +48,7 @@ The assistant can only use what you give it. Attach a file, paste text, or conne
 
 ## Optional: connect the GTM Engine MCP server
 
-If you use GTM Engine, the skills can read and update your workspace directly. The server is hosted, and you sign in with OAuth. There is no API key.
-
-```text
-https://api.gtmengine.ai/v1/mcp
-```
-
-**Claude Code:**
-
-```bash
-claude mcp add --transport http gtm-engine https://api.gtmengine.ai/v1/mcp
-```
-
-Then run `/mcp` inside Claude Code, select **gtm-engine**, and choose **Authenticate**.
-
-**Codex:**
-
-```bash
-codex mcp add gtm-engine --url https://api.gtmengine.ai/v1/mcp
-```
-
-```bash
-codex mcp login gtm-engine
-```
-
-**Claude, ChatGPT, Cursor, VS Code and others:** see the [installation guide](https://docs.gtmengine.ai/docs/mcp/install).
+If you use GTM Engine, the skills can read and update your workspace directly. The server is hosted at [api.gtmengine.ai/v1/mcp](https://api.gtmengine.ai/v1/mcp), and you sign in through your browser. The Claude plugin already includes it. For Claude Code, Codex, ChatGPT, Cursor, VS Code and others, follow the [setup guide](https://docs.gtmengine.ai/docs/mcp/install).
 
 Good to know:
 
@@ -129,7 +82,7 @@ Through the connector, GTM Engine can return business contact details for people
 The skills are text instructions. They contain no code and collect nothing.
 
 - **Without the connector,** the skills use only what you give the assistant, such as files, notes, other connectors and public web pages.
-- **With the connector,** the assistant reads and writes your GTM Engine workspace through `api.gtmengine.ai`. What you ask it to look up or save is sent there. That can include names, work emails, deal details and call notes. See the [privacy policy](https://www.gtmengine.ai/trust-center/privacy-policy).
+- **With the connector,** the assistant reads and writes your GTM Engine workspace through api.gtmengine.ai. What you ask it to look up or save is sent there. That can include names, work emails, deal details and call notes. See the [privacy policy](https://www.gtmengine.ai/trust-center/privacy-policy).
 
 ## Before you rely on this
 
