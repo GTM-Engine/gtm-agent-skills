@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gtm-engine": {
+      "type": "http",
+      "url": "https://api.gtmengine.ai/v1/mcp"
+    }
+  }
+}

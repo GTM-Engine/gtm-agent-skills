@@ -35,6 +35,14 @@ npx skills add GTM-Engine/gtm-agent-skills
 
 Or download this repository and copy the folders you want.
 
+**As a Claude plugin**, which adds all five skills and the GTM Engine connector together. In Claude Code, from the folder that holds your copy of this repository:
+
+```bash
+claude --plugin-dir ./gtm-agent-skills
+```
+
+The connector is part of the plugin, but the skills work without it. Leave it signed out if you don't use GTM Engine.
+
 **Claude Code** ([documentation](https://code.claude.com/docs/en/skills)), from the root of this repository:
 
 ```bash
@@ -94,6 +102,13 @@ Good to know:
 - The assistant acts as you, with your role and permissions in GTM Engine. You may not see every tool named in a skill.
 - Some tools change real data, can sync to a connected CRM, or use paid credits. The skills say which. Keep your assistant's approval prompts on.
 - Details: [overview](https://docs.gtmengine.ai/docs/mcp), [tool reference](https://docs.gtmengine.ai/docs/mcp/tools), [permissions and security](https://docs.gtmengine.ai/docs/mcp/permissions).
+
+## Data
+
+The skills are text instructions. They contain no code and collect nothing.
+
+- **Without the connector,** the skills use only what you give the assistant, such as files, notes, other connectors and public web pages.
+- **With the connector,** the assistant reads and writes your GTM Engine workspace through `api.gtmengine.ai`. What you ask it to look up or save is sent there. That can include names, work emails, deal details and call notes. See the [privacy policy](https://www.gtmengine.ai/trust-center/privacy-policy).
 
 ## Before you rely on this
 
