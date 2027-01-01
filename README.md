@@ -69,6 +69,19 @@ The five skills never contact prospects or publish anything. One of them can sen
 
 Keep your assistant's approval prompts on, and read each action before you approve it. The [tool reference](https://docs.gtmengine.ai/docs/mcp/tools) lists every tool.
 
+## How opt-outs are handled
+
+People you contact through a GTM Engine campaign can stop the messages, and unsubscribed contacts are skipped:
+
+- **One unsubscribe covers every campaign.** When someone unsubscribes, GTM Engine stops every campaign they are in across your workspace, not only the one they answered. It also covers other contacts with the same email address.
+- **Checked twice.** GTM Engine checks for opt-outs when a contact is enrolled and again right before each message is sent.
+- **Unsubscribe link:** it is on by default for new campaigns, including cold outreach. You can turn it off, but keep it on for anyone who did not ask to hear from you. Campaigns created before this default keep their own setting, so check them.
+- **Replies:** a reply that asks you to stop, by email or LinkedIn, counts as an opt-out. By default, any other reply stops only that campaign for that person. An out-of-office reply pauses it until they are back.
+- **Requests from elsewhere:** if someone asks you to stop by phone or in person, record it in your CRM, remove them from active campaigns and leave them out of your lists. The outbound-list skill checks new lists against your opt-outs.
+- **What this does not cover:** one-off emails and emails sent by a workflow's Send Email step do not check opt-outs, so check those people yourself. If you send through Instantly, stop anyone already added to a campaign there in Instantly too.
+
+You are responsible for honoring every opt-out.
+
 ## Business contact data
 
 Through the connector, GTM Engine can return business contact details for people who did not sign up for it.
@@ -90,6 +103,10 @@ The skills are text instructions. They contain no code and collect nothing.
 - Customer data goes to the assistant you use. Make sure that your company allows it.
 - Nothing here is legal advice.
 - Limits in the skills, such as "no contact in 45 days", are starting points unless a source is linked.
+
+## Get help
+
+For the connector or your GTM Engine account, email [support@gtmengine.ai](mailto:support@gtmengine.ai). For a mistake in a skill or guide, open an issue in this repository. If tools are missing after you sign in, ask your GTM Engine admin to check your role, then start a new chat.
 
 ## Contributing
 
