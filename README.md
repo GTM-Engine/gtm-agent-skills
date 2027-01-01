@@ -71,12 +71,13 @@ Keep your assistant's approval prompts on, and read each action before you appro
 
 ## How opt-outs are handled
 
-People you contact through a GTM Engine campaign can stop the messages:
+People you contact through a GTM Engine campaign can stop the messages, and unsubscribed contacts are skipped:
 
-- **Unsubscribe link:** when it is on, every email that GTM Engine sends in the campaign has an unsubscribe link. An unsubscribed contact gets no more messages from that campaign, by email or LinkedIn, and can't be enrolled in it again.
-- **Cold outreach:** the link is off by default for cold campaigns, so turn it on. The cold-campaign-review skill tells the assistant to turn it on when it creates a draft.
-- **Replies:** by default, a reply stops the rest of the campaign for that person. This is not an unsubscribe. If someone asks you to stop, by email or LinkedIn, remove them from every campaign and record the opt-out in your CRM.
-- **Other campaigns:** an unsubscribe covers the campaign it came from. Before you start another one, leave out everyone who has opted out. Each campaign can have a suppression list for this, which is checked at enrollment and again before each send. The outbound-list skill also checks new lists against your opt-outs.
+- **One unsubscribe covers every campaign.** When someone unsubscribes, GTM Engine stops all campaign messages to them from your workspace, not only the campaign they answered.
+- **Checked twice.** GTM Engine checks for opt-outs when a contact is enrolled and again right before each message is sent.
+- **Unsubscribe link:** it is on by default for new campaigns, including cold outreach. You can turn it off, but keep it on for anyone who did not ask to hear from you. Campaigns created before this default keep their own setting, so check them.
+- **Replies:** a reply that asks you to stop counts as an opt-out. By default, any other reply stops only that campaign for that person.
+- **Requests from elsewhere:** if someone asks you to stop by phone or in person, record it in your CRM and leave them out of your lists. The outbound-list skill checks new lists against your opt-outs.
 
 You are responsible for honoring every opt-out.
 

@@ -124,7 +124,7 @@ Skip this section if you use another sending tool.
 | Rewrite a step | `gtm_update_campaign_step`, or `gtm_set_campaign_sequence_steps` for a builder campaign |
 | See a real rendered email | `gtm_send_campaign_step_test` |
 
-- `include_unsubscribe_link` is on by default for marketing campaign types, and cold outbound is not one of them. Set it to `true` yourself.
+- Keep `include_unsubscribe_link` on for cold outreach. It is on by default for new campaigns, but older ones may have it off, so check it.
 - `gtm_send_campaign_step_test` sends a real email to the signed-in user, not to the contact, and counts toward the inbox's daily limit. Ask first.
 - `gtm_set_campaign_sequence_steps` replaces the whole step list. Read the current steps first, and pass back every step you want to keep.
 - `gtm_update_campaign_step` on an active campaign changes emails that have not been sent yet. Pause and ask before editing a live campaign.
