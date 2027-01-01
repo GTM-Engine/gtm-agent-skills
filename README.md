@@ -73,11 +73,12 @@ Keep your assistant's approval prompts on, and read each action before you appro
 
 People you contact through a GTM Engine campaign can stop the messages, and unsubscribed contacts are skipped:
 
-- **One unsubscribe covers every campaign.** When someone unsubscribes, GTM Engine stops all campaign messages to them from your workspace, not only the campaign they answered.
+- **One unsubscribe covers every campaign.** When someone unsubscribes, GTM Engine stops every campaign they are in across your workspace, not only the one they answered. It also covers other contacts with the same email address.
 - **Checked twice.** GTM Engine checks for opt-outs when a contact is enrolled and again right before each message is sent.
 - **Unsubscribe link:** it is on by default for new campaigns, including cold outreach. You can turn it off, but keep it on for anyone who did not ask to hear from you. Campaigns created before this default keep their own setting, so check them.
-- **Replies:** a reply that asks you to stop counts as an opt-out. By default, any other reply stops only that campaign for that person.
-- **Requests from elsewhere:** if someone asks you to stop by phone or in person, record it in your CRM and leave them out of your lists. The outbound-list skill checks new lists against your opt-outs.
+- **Replies:** a reply that asks you to stop, by email or LinkedIn, counts as an opt-out. By default, any other reply stops only that campaign for that person. An out-of-office reply pauses it until they are back.
+- **Requests from elsewhere:** if someone asks you to stop by phone or in person, record it in your CRM, remove them from active campaigns and leave them out of your lists. The outbound-list skill checks new lists against your opt-outs.
+- **What this does not cover:** one-off emails and emails sent by a workflow's Send Email step do not check opt-outs, so check those people yourself. If you send through Instantly, stop anyone already added to a campaign there in Instantly too.
 
 You are responsible for honoring every opt-out.
 
