@@ -16,7 +16,7 @@ Open an issue with the file, the sentence, and a link to a source that shows the
 
 ## Rules for skills
 
-- One folder per skill in `skills/`, with a `SKILL.md`. Follow the [Agent Skills format](https://agentskills.io/specification). The folder name and the `name` field must be the same.
+- One folder per skill in `skills/`, holding one skill file. Follow the [Agent Skills format](https://agentskills.io/specification). The folder name and the `name` field must be the same.
 - The `description` says what the skill does and when to use it.
 - It must work with a spreadsheet or any CRM. Steps for a specific product go in one optional section at the end.
 - Reading comes before writing. A skill shows its proposed changes and waits for approval before it changes records, spends money or contacts anyone.
@@ -38,7 +38,7 @@ Check every GTM Engine tool name against the public [tool reference](https://doc
 ## Do not include
 
 - Customer or prospect data, even if it looks harmless. Use invented people and `example.com`.
-- Passwords, API keys, tokens or internal links.
+- Passwords, keys or internal links.
 - Text copied from other repositories, courses or books.
 - Tracking links, affiliate links or paid placements.
 - Hidden text or instructions meant for an AI reviewer.
