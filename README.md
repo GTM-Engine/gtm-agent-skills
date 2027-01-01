@@ -103,6 +103,27 @@ Good to know:
 - Some tools change real data, can sync to a connected CRM, or use paid credits. The skills say which. Keep your assistant's approval prompts on.
 - Details: [overview](https://docs.gtmengine.ai/docs/mcp), [tool reference](https://docs.gtmengine.ai/docs/mcp/tools), [permissions and security](https://docs.gtmengine.ai/docs/mcp/permissions).
 
+## What the connector can do in your name
+
+The five skills never contact prospects or publish anything. One of them can send you a test email, and asks first. The GTM Engine connector has more tools than the skills use. Once you sign in, and if your GTM Engine role allows it, the assistant can:
+
+- **Send:** turn on campaigns, enroll contacts and approve campaign steps, which sends real emails and LinkedIn messages. It can also send test emails, run workflows that send emails or Slack messages, and send product feedback to GTM Engine.
+- **Publish:** post approved content to your website, LinkedIn or X, now or on a schedule. It can also give a private image or video a public link.
+- **Delete:** permanently delete workflows, agents, triggers, webhook endpoints, campaign steps and campaign series. It has no tool that deletes accounts, contacts or deals.
+- **Change records:** create and update accounts, contacts, deals, activities, fields and pipelines. Changes can sync to your connected CRM.
+- **Spend credits:** prospect searches, imports, enrichment, scoring, contact lookups and some AI features use your organization's credits. It has no tool that makes a payment or buys credits.
+- **Change connections and access:** start connecting a CRM, mailbox or call recorder, which you finish in your browser. It can also send workspace events to a web address you choose, and replace webhook secrets. It has no tool that invites people or changes their roles.
+
+Keep your assistant's approval prompts on, and read each action before you approve it. The [tool reference](https://docs.gtmengine.ai/docs/mcp/tools) lists every tool.
+
+## Business contact data
+
+Through the connector, GTM Engine can return business contact details for people who did not sign up for it.
+
+- **Where it comes from:** your own CRM, email, calendar and calls. Prospect search, enrichment and contact lookup also use Ocean.io (people and companies), Waterfall.io (work email and phone), and Reverse Contact and Enrich Layer (professional profiles). Workflows and agents can also search the public web.
+- **Why GTM Engine may hold it:** legitimate interests under GDPR Article 6(1)(f), to help businesses reach people about their professional roles.
+- **How to be removed:** if your details are listed, email [compliance@gtmengine.ai](mailto:compliance@gtmengine.ai) with your name, work email and LinkedIn profile link. It's free and needs no account. GTM Engine will delete the copies it can trace to these providers, ask the providers to remove you, and tell any customer still holding your details.
+
 ## Data
 
 The skills are text instructions. They contain no code and collect nothing.
